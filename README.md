@@ -97,8 +97,3 @@ ConnectMeet is a real-time video conferencing and collaboration application deve
 
 Chetan Lowanshi
 
-## Internship
-
-CodeAlpha - Full Stack Development
-
-Task 4: Real-Time Communication App
