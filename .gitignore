@@ -1,0 +1,21 @@
+# Dependencies
+node_modules/
+
+# Environment variables
+.env
+.env.*
+!.env.example
+
+# SSL certificates and private keys
+certs/
+*.pfx
+*.pem
+*.key
+*.cer
+
+# Logs
+*.log
+
+# System files
+.DS_Store
+Thumbs.db

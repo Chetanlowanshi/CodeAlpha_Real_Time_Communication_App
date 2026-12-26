@@ -1,0 +1,150 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Meeting | ConnectMeet</title>
+
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="css/meeting.css">
+
+    <script src="https://unpkg.com/lucide@0.468.0/dist/umd/lucide.min.js"></script>
+</head>
+<body>
+
+    <header class="meeting-header">
+        <div class="brand">
+            <i data-lucide="video"></i>
+            <h2>Connect<span>Meet</span></h2>
+        </div>
+
+        <div class="meeting-info">
+            <span>Meeting Code:</span>
+            <strong id="meetingCode">Loading...</strong>
+
+            <button id="copyCodeBtn" title="Copy meeting code">
+                <i data-lucide="copy"></i>
+            </button>
+        </div>
+    </header>
+
+    <main class="meeting-main">
+
+        <!-- Video Calling -->
+        <section class="video-section">
+            <div id="videoGrid" class="video-grid">
+
+                <div class="video-card" id="localVideoCard">
+                    <video
+                        id="localVideo"
+                        autoplay
+                        muted
+                        playsinline
+                    ></video>
+
+                    <span class="participant-name">You</span>
+                </div>
+
+            </div>
+        </section>
+
+        <!-- File Sharing -->
+        <aside id="filePanel" class="side-panel" hidden>
+
+            <div class="panel-header">
+                <h3>File Sharing</h3>
+
+                <button id="closeFilePanel">
+                    <i data-lucide="x"></i>
+                </button>
+            </div>
+
+            <input type="file" id="fileInput">
+
+            <button id="sendFileBtn" class="btn-primary">
+                Send File
+            </button>
+
+            <div id="sharedFiles"></div>
+
+        </aside>
+
+        <!-- Whiteboard -->
+        <aside id="whiteboardPanel" class="whiteboard-panel" hidden>
+
+            <div class="panel-header">
+                <h3>Whiteboard</h3>
+
+                <button id="closeWhiteboard">
+                    <i data-lucide="x"></i>
+                </button>
+            </div>
+
+            <div class="whiteboard-tools">
+                <input type="color" id="drawColor" value="#000000">
+
+                <input
+                    type="range"
+                    id="brushSize"
+                    min="1"
+                    max="20"
+                    value="3"
+                >
+
+                <button id="clearCanvasBtn">Clear</button>
+            </div>
+
+            <canvas
+                id="whiteboardCanvas"
+                width="800"
+                height="500"
+            ></canvas>
+
+        </aside>
+
+    </main>
+
+    <!-- Meeting Controls -->
+    <footer class="meeting-controls">
+
+        <button id="micBtn" class="control-btn">
+            <i data-lucide="mic"></i>
+            <span>Microphone</span>
+        </button>
+
+        <button id="cameraBtn" class="control-btn">
+            <i data-lucide="video"></i>
+            <span>Camera</span>
+        </button>
+
+        <button id="screenShareBtn" class="control-btn">
+            <i data-lucide="monitor-up"></i>
+            <span>Share Screen</span>
+        </button>
+
+        <button id="fileShareBtn" class="control-btn">
+            <i data-lucide="file-up"></i>
+            <span>Share File</span>
+        </button>
+
+        <button id="whiteboardBtn" class="control-btn">
+            <i data-lucide="pen-tool"></i>
+            <span>Whiteboard</span>
+        </button>
+
+        <button id="leaveMeetingBtn" class="control-btn leave-btn">
+            <i data-lucide="phone-off"></i>
+            <span>Leave</span>
+        </button>
+
+    </footer>
+
+    <script src="https://localhost:5000/socket.io/socket.io.js"></script>
+    <script src="js/config.js"></script>
+    <script src="js/webrtc.js"></script>
+    <script src="js/whiteboard.js"></script>
+    <script src="js/fileSharing.js"></script>
+    <script src="js/meeting.js"></script>
+
+</body>
+</html>

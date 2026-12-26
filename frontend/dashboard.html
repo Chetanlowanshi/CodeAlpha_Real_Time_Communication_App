@@ -1,0 +1,127 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Dashboard | ConnectMeet</title>
+
+    <link rel="stylesheet" href="css/style.css">
+    <script src="https://unpkg.com/lucide@0.468.0/dist/umd/lucide.min.js"></script>
+</head>
+<body>
+
+    <header class="dashboard-header">
+
+        <div class="brand">
+            <i data-lucide="video"></i>
+            <h2>Connect<span>Meet</span></h2>
+        </div>
+
+        <div class="header-actions">
+            <div class="user-profile">
+                <div class="user-avatar" id="userAvatar">U</div>
+                <span id="userName">User</span>
+            </div>
+
+            <button id="logoutBtn" class="logout-btn">
+                <i data-lucide="log-out"></i>
+                Logout
+            </button>
+        </div>
+
+    </header>
+
+    <main class="dashboard-main">
+
+        <section class="welcome-section">
+
+            <span class="welcome-label">YOUR WORKSPACE</span>
+
+            <h1>Welcome, <span id="welcomeName">User</span>!</h1>
+
+            <p>Connect with your team and collaborate in real time.</p>
+
+            <div id="currentDate" class="current-date"></div>
+
+        </section>
+
+        <section class="meeting-actions">
+
+            <div class="action-card">
+                <div class="action-icon purple">
+                    <i data-lucide="video"></i>
+                </div>
+
+                <h2>New Meeting</h2>
+                <p>Start an instant video meeting and invite others.</p>
+
+                <button id="newMeetingBtn" class="btn-primary">
+                    Start Meeting
+                </button>
+            </div>
+
+            <div class="action-card">
+                <div class="action-icon blue">
+                    <i data-lucide="users"></i>
+                </div>
+
+                <h2>Join Meeting</h2>
+                <p>Enter a meeting code to join an existing meeting.</p>
+
+                <form id="joinMeetingForm">
+                    <input
+                        type="text"
+                        id="meetingCode"
+                        placeholder="Enter meeting code"
+                        required
+                    >
+
+                    <button type="submit" class="btn-primary">
+                        Join Meeting
+                    </button>
+                </form>
+            </div>
+
+        </section>
+
+        <section class="features-section">
+
+            <h2>Collaboration Features</h2>
+
+            <div class="features-grid">
+
+                <div class="feature-card">
+                    <i data-lucide="video"></i>
+                    <h3>Video Calling</h3>
+                    <p>Real-time group video meetings.</p>
+                </div>
+
+                <div class="feature-card">
+                    <i data-lucide="monitor-up"></i>
+                    <h3>Screen Sharing</h3>
+                    <p>Share your screen with participants.</p>
+                </div>
+
+                <div class="feature-card">
+                    <i data-lucide="file-up"></i>
+                    <h3>File Sharing</h3>
+                    <p>Exchange files during meetings.</p>
+                </div>
+
+                <div class="feature-card">
+                    <i data-lucide="pen-tool"></i>
+                    <h3>Whiteboard</h3>
+                    <p>Draw and collaborate together.</p>
+                </div>
+
+            </div>
+
+        </section>
+
+    </main>
+
+    <script src="js/config.js"></script>
+    <script src="js/dashboard.js"></script>
+
+</body>
+</html>
